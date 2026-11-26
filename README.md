@@ -5,25 +5,27 @@
   Repères Markdown : une ligne qui commence par # est un titre ; une ligne qui commence par - est une puce.
 -->
 
-# [Titre de ton projet]
+# Problèmes des logements sociaux : La Pression sur le logement social dans le Val-de-Marne
 
-<!-- Une phrase qui dit ce que fait ton projet. Exemple : « Prévoir la production de 6 boulangeries selon la météo pour réduire les invendus. » -->
-[Ton projet en une phrase.]
+Aider un bailleur social du Val-de-Marne à choisir les communes à examiner en priorité.
 
 ## 1. Le problème
 
 <!-- Reprends ta fiche projet : le contexte en 2 ou 3 phrases, la question centrale, l'utilisateur. -->
-- **Contexte** : [la situation et le problème constaté]
-- **Question centrale** : [Comment … pour … ?]
-- **Utilisateur** : [qui prend une décision grâce au projet]
+
+- **Contexte** :  Dans certaines communes du Val-de-Marne le demandes en attente sont nombreuses
+au regard du parc social et des attributions.
+
+- **Question centrale** : Suite au diagnostic de 2025 comment aider un bailleur social du 94 à choisir en 2026 les communes à examiner en priorité ?
+- **Utilisateur** : La direction de gestion locative d'un bailleur social 
 
 ## 2. Les données
 
 <!-- Une ligne par source envisagée, comme dans ta fiche projet. -->
 | Source | Type | Ce qu'elle apporte |
 | --- | --- | --- |
-| [Nom de la source et qui la publie] | [CSV, Excel, site web, API, base de données] | [Les données utiles au projet] |
-| [Nom de la source et qui la publie] | [Type] | [Les données utiles au projet] |
+| Demandes et attributions de logements sociaux 2025 (DRIHL Île-de-France)|Classeur Excel public| Demandes actives au 31 décembre 2025 selon la commune de premier choix et attributions de logements sociaux en 2025 selon la commune du logement attribué. |
+|Répertoire du parc locatif social (RPLS), produit par le SDES|CSV public de diffusion communale de l’Insee|Nombre de logements sociaux au 1ᵉʳ janvier 2025 par commune.|
 
 ## 3. L'organisation du dépôt
 
@@ -49,4 +51,4 @@
 - [ ] Analyse et tableau de bord
 
 ---
-[Ton prénom et ton nom] · Formation Data Analyst & IA · DataSuits
+[Noe SISSOKO] · Formation Data Analyst & IA · DataSuits
