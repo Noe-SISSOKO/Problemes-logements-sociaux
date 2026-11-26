@@ -13,10 +13,11 @@ Aider un bailleur social du Val-de-Marne à choisir les communes à examiner en 
 
 <!-- Reprends ta fiche projet : le contexte en 2 ou 3 phrases, la question centrale, l'utilisateur. -->
 
-- **Contexte** :  Dans certaines communes du Val-de-Marne le demandes en attente sont nombreuses
+- **Contexte** :  Dans certaines communes du Val-de-Marne les demandes en attente sont nombreuses
 au regard du parc social et des attributions.
 
-- **Question centrale** : Suite au diagnostic de 2025 comment aider un bailleur social du 94 à choisir en 2026 les communes à examiner en priorité ?
+- **Question centrale** : Suite au diagnostic de l'année 2025 sur les demandes et attributions de logement comment aider un bailleur social du 94 à choisir les communes à examiner en priorité en 2026 ?
+- 
 - **Utilisateur** : La direction de gestion locative d'un bailleur social 
 
 ## 2. Les données
