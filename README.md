@@ -42,39 +42,52 @@ au regard du parc social et des attributions.
 
 ## 4. L'avancement
 
-4. L'avancement
-Les étapes du Fournil Vert servent de modèle et sont adaptées au projet sur le logement social. Les cases cochées correspondent aux travaux réalisés. Le dépôt des fichiers sur GitHub est suivi en fin de section.
-S1 · Cadrage et démarrage
-[x] Définir la problématique, le périmètre des 47 communes du Val-de-Marne, l’exercice 2025 et l’utilisateur cible, la direction de la gestion locative d’un bailleur social.
-[x] Préparer le mini-cadrage et publier la structure du dépôt GitHub.
-S2 · Collecte des données
-[x] Récupérer le classeur DRIHL sur les demandes et attributions de logements sociaux en 2025.
-[x] Récupérer le CSV communal du RPLS sur le parc social au 1ᵉʳ janvier 2025.
-[ ] Ajouter dans `scripts/` un script qui récupère directement le code INSEE, le nom et la population des communes du 94 depuis l’API Géo. Documentation · Requête pour le Val-de-Marne
-[ ] Enregistrer la réponse brute, documenter sa date de collecte et le millésime de population, puis contrôler la présence de 47 codes INSEE uniques et de populations renseignées et positives.
-S3 · Contrôle SQL de la couverture
-[x] Contrôler le rapprochement DRIHL–RPLS par code INSEE dans MySQL.
-[x] Vérifier la couverture de l’extrait RPLS utilisé, avec 42 correspondances sur 47 (89,4 %) et 5 communes sans correspondance.
-S4 · Nettoyage et préparation
-[x] Nettoyer les données, contrôler l’unicité des codes INSEE et rapprocher les deux sources en conservant les 47 communes de la DRIHL.
-[x] Générer `data/processed/logement_social_communes_94_2025.csv` et vérifier qu’il contient 47 lignes, 5 valeurs de parc manquantes et une valeur d’attribution masquée par le secret statistique.
-[ ] Rapprocher séparément la population de l’API Géo et les demandes DRIHL par code INSEE. Calculer l’indicateur complémentaire « demandes actives en premier choix pour 1 000 habitants » en divisant les demandes par la population et en multipliant par 1 000.
-S5 · Stockage dans MySQL et documentation
-[x] Créer et alimenter les tables `communes_94` et `logement_social_annuel` dans la base `problemes_logements_sociaux`.
-[x] Contrôler dans MySQL les 47 communes, les 47 bilans 2025 et les valeurs manquantes. Tester la relance du script de chargement.
-[x] Rédiger le dictionnaire des données et la fiche sur le RGPD et la confidentialité statistique.
-S6 · API du projet et contrôles dans Jupyter
-[x] Configurer un compte MySQL dédié à l’API avec des droits de lecture sur les deux tables utilisées.
-[x] Créer l’API FastAPI. Vérifier que `GET /communes` renvoie les 47 communes et que `GET /communes/{code_insee}/bilan` renvoie le bilan 2025 de la commune demandée.
-[x] Tester dans Swagger le bilan d’Alfortville (`200`) et le cas d’un code sans bilan (`404`).
-[x] Calculer les demandes pour 100 logements sociaux à partir des réponses de l’API. Vérifier le classement avec les fichiers bruts et contrôler dans Jupyter que le ratio est calculable pour 42 communes.
-[ ] Vérifier dans Jupyter le tableau des 47 communes avec les trois indicateurs du mini-cadrage et contrôler l’affichage des valeurs manquantes.
-Tableau de bord Power BI et mise à jour du dépôt
-[ ] Alimenter le rapport Power BI avec les données de l’API du projet et vérifier son actualisation.
-[ ] Construire le rapport Power BI avec un filtre par commune, un tableau des 47 communes et les graphiques destinés à la soutenance.
-[ ] Afficher les trois indicateurs du mini-cadrage dans Power BI : demandes actives pour 100 logements sociaux, attributions pour 100 logements sociaux et demandes actives par attribution.
-[ ] Ajouter, après validation de la collecte et du millésime, la vue complémentaire sur les demandes pour 1 000 habitants.
-[ ] Vérifier les chiffres du rapport sur des communes de référence, dont Alfortville et Vincennes, et contrôler le rendu des données manquantes.
-[ ] Mettre sur GitHub les fichiers de préparation, de stockage, d’API, de collecte et de documentation réalisés, puis déposer le rapport Power BI et les captures dans `dashboard/`.
+Les étapes du Fournil Vert sont adaptées au projet logement social. Les cases cochées indiquent les travaux réalisés.
+
+### S1 · Cadrage du projet
+
+- [x] Définir la problématique, le périmètre des 47 communes et l’utilisateur cible.
+- [x] Préparer le mini-cadrage et publier la structure du dépôt GitHub.
+
+### S2 · Collecte des données
+
+- [x] Récupérer le classeur DRIHL sur les demandes et attributions de 2025.
+- [x] Récupérer le fichier communal RPLS sur le parc social au 1ᵉʳ janvier 2025.
+- [ ] Récupérer par script les codes INSEE, les noms et les populations des communes du 94 depuis l’[API Géo](https://geo.api.gouv.fr/decoupage-administratif/communes).
+- [ ] Enregistrer la réponse brute, documenter la date de collecte et le millésime de population, puis contrôler les 47 codes INSEE et leurs populations.
+
+### S3 · Contrôle SQL
+
+- [x] Vérifier le rapprochement entre la DRIHL et le RPLS par code INSEE.
+- [x] Confirmer la couverture de l’extrait RPLS. Il correspond à 42 communes sur 47 (89,4 %).
+
+### S4 · Nettoyage et préparation
+
+- [x] Contrôler l’unicité des codes INSEE et produire le fichier final des 47 communes.
+- [x] Vérifier les valeurs manquantes. Cinq communes ont un parc non renseigné et une valeur d’attribution est masquée.
+- [ ] Rapprocher séparément les populations et les demandes par code INSEE pour calculer les demandes pour 1 000 habitants.
+
+### S5 · Stockage dans MySQL et documentation
+
+- [x] Créer et alimenter les tables `communes_94` et `logement_social_annuel`.
+- [x] Vérifier les 47 bilans de 2025, les valeurs manquantes et la relance du script de chargement.
+- [x] Rédiger le dictionnaire des données et la fiche sur le RGPD et la confidentialité statistique.
+
+### S6 · API et vérifications dans Jupyter
+
+- [x] Configurer le compte MySQL de l’API avec des droits de lecture.
+- [x] Tester `GET /communes` et vérifier que l’API renvoie les 47 communes.
+- [x] Tester le bilan d’Alfortville (`200`) et le cas d’un code sans bilan (`404`).
+- [x] Recalculer les demandes pour 100 logements sociaux et vérifier le classement sur les 42 communes comparables.
+- [ ] Valider le tableau Jupyter des 47 communes avec les trois indicateurs du mini-cadrage.
+
+### Tableau de bord Power BI
+
+- [ ] Alimenter le rapport avec les données de l’API du projet et tester son actualisation.
+- [ ] Présenter les trois indicateurs du mini-cadrage dans des tableaux et graphiques avec un filtre par commune.
+- [ ] Ajouter les demandes pour 1 000 habitants après validation de la collecte et du millésime de population.
+- [ ] Vérifier les chiffres d’Alfortville et de Vincennes ainsi que l’affichage des données manquantes.
+- [ ] Mettre à jour GitHub avec les fichiers du projet, le rapport Power BI et les captures dans `dashboard/`.
+
 ---
 [Noe SISSOKO] · Formation Data Analyst & IA · DataSuits
