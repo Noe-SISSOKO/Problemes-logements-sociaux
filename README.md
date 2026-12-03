@@ -79,7 +79,8 @@ Les étapes du Fournil Vert sont adaptées au projet logement social. Les cases 
 - [x] Tester `GET /communes` et vérifier que l’API renvoie les 47 communes.
 - [x] Tester le bilan d’Alfortville (`200`) et le cas d’un code sans bilan (`404`).
 - [x] Recalculer les demandes pour 100 logements sociaux et vérifier le classement sur les 42 communes comparables.
-- [ ] Valider le tableau Jupyter des 47 communes avec les trois indicateurs du mini-cadrage.
+- [x] Valider le tableau Jupyter des 47 communes avec les trois indicateurs du mini-cadrage.
+- [ ] Recette 16 — Calculer les demandes pour 100 logements sociaux dans l’API et vérifier le résultat dans Swagger.
 
 ### Tableau de bord Power BI
 
