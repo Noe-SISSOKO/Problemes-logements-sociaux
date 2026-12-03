@@ -53,8 +53,8 @@ Les étapes du Fournil Vert sont adaptées au projet logement social. Les cases 
 
 - [x] Récupérer le classeur DRIHL sur les demandes et attributions de 2025.
 - [x] Récupérer le fichier communal RPLS sur le parc social au 1ᵉʳ janvier 2025.
-- [ ] Récupérer par script les codes INSEE, les noms et les populations des communes du 94 depuis l’[API Géo](https://geo.api.gouv.fr/decoupage-administratif/communes).
-- [ ] Enregistrer la réponse brute, documenter la date de collecte et le millésime de population, puis contrôler les 47 codes INSEE et leurs populations.
+- [X ] Récupérer par script les codes INSEE, les noms et les populations des communes du 94 depuis l’[API Géo](https://geo.api.gouv.fr/decoupage-administratif/communes).
+- [ X] Enregistrer la réponse brute, documenter la date de collecte et le millésime de population, puis contrôler les 47 codes INSEE et leurs populations.
 
 ### S3 · Contrôle SQL
 
@@ -65,7 +65,7 @@ Les étapes du Fournil Vert sont adaptées au projet logement social. Les cases 
 
 - [x] Contrôler l’unicité des codes INSEE et produire le fichier final des 47 communes.
 - [x] Vérifier les valeurs manquantes. Cinq communes ont un parc non renseigné et une valeur d’attribution est masquée.
-- [ ] Rapprocher séparément les populations et les demandes par code INSEE pour calculer les demandes pour 1 000 habitants.
+- [X ] Rapprocher séparément les populations et les demandes par code INSEE pour calculer les demandes pour 1 000 habitants.
 
 ### S5 · Stockage dans MySQL et documentation
 
