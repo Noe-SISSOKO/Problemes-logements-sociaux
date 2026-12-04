@@ -1,32 +1,29 @@
--- Projet final | Pression sur le logement social dans le Val-de-Marne
--- Noé SISSOKO | Exercice 2025 | Décision en 2026
--- S3 | Contrôle de la couverture communale dans MySQL
+-- Noé SISSOKO | Projet logement social dans le Val-de-Marne | Exercice 2025
+-- S3 | Je vérifie la couverture du parc social dans les communes du 94
 --
--- Objectif du projet
--- Aider un bailleur social à choisir les communes à examiner en priorité
--- au regard des demandes actives, des attributions et du parc social.
+-- Je compare les codes INSEE de la DRIHL avec ceux de l'extrait RPLS.
+-- Sources : data/processed/drihl_communes_94_2025.csv
+--           data/raw/data_RPLS2025_COM.csv
 --
--- Question traitée
--- Parmi les 47 communes de la DRIHL, lesquelles ont une correspondance
--- dans l'extrait communal RPLS au 1er janvier 2025 ?
--- Le rapprochement utilise le code INSEE.
---
--- Sources
--- DRIHL : data/processed/drihl_communes_94_2025.csv, préparé dans Jupyter.
--- RPLS : data/raw/data_RPLS2025_COM.csv, extrait communal diffusé par l'Insee.
---
--- Première exécution dans MySQL Workbench
--- Exécuter la section 1. Dans ce schéma, importer le CSV DRIHL dans
--- drihl_communes_94 avec les colonnes code_insee et commune.
--- Exécuter ensuite les sections 2 à 4. Si la table DRIHL est déjà chargée,
--- le fichier peut être exécuté en entier.
---
+-- Premier lancement dans MySQL Workbench :
+-- Exécuter la section 1, importer les deux colonnes DRIHL, puis exécuter
+-- les sections 2 à 4. Si les 47 lignes DRIHL ont déjà été importées,
+-- exécuter le fichier en entier sans répéter l'import du CSV.
 -- Résultat attendu : 42 correspondances sur 47 (89,4 %) et 5 absences.
--- La taille du parc demeure inconnue dans cet extrait pour ces communes.
 
--- 1. Sélectionner la base du projet
+-- 1. Préparer la base et la table DRIHL
 CREATE DATABASE IF NOT EXISTS problemes_logements_sociaux;
 USE problemes_logements_sociaux;
+
+CREATE TABLE IF NOT EXISTS drihl_communes_94 (
+    code_insee CHAR(5) NOT NULL,
+    commune VARCHAR(100) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Importer dans la table existante
+-- drihl_communes_94 les colonnes code_insee et commune du CSV DRIHL.
+-- Le fichier est séparé par des points-virgules et contient un en-tête.
+-- Dans l'assistant d'import, associer uniquement code_insee et commune.
 
 -- 2. Charger les 42 codes INSEE de l'extrait RPLS
 CREATE TABLE IF NOT EXISTS rpls_codes_94 (
@@ -84,18 +81,18 @@ LEFT JOIN rpls_codes_94 AS deja_charge
     ON deja_charge.code_insee = source_rpls.code_insee
 WHERE deja_charge.code_insee IS NULL;
 
--- 3. Synthèse des imports et de la couverture
+-- 3. Compter les lignes, les codes distincts et les correspondances
 WITH synthese AS (
     SELECT
         (SELECT COUNT(*) FROM drihl_communes_94) AS lignes_drihl,
-        (SELECT COUNT(DISTINCT Code_Insee) FROM drihl_communes_94) AS codes_drihl,
+        (SELECT COUNT(DISTINCT code_insee) FROM drihl_communes_94) AS codes_drihl,
         (SELECT COUNT(*) FROM rpls_codes_94) AS lignes_rpls,
         (SELECT COUNT(DISTINCT code_insee) FROM rpls_codes_94) AS codes_rpls,
         (
-            SELECT COUNT(DISTINCT d.Code_Insee)
+            SELECT COUNT(DISTINCT d.code_insee)
             FROM drihl_communes_94 AS d
             INNER JOIN rpls_codes_94 AS r
-                ON r.code_insee = d.Code_Insee
+                ON r.code_insee = d.code_insee
         ) AS correspondances
 )
 SELECT
@@ -114,16 +111,16 @@ SELECT
     END AS statut_controle
 FROM synthese;
 
--- 4. Communes DRIHL sans correspondance dans l'extrait RPLS
+-- 4. Retrouver les cinq communes sans correspondance dans cet extrait
 SELECT DISTINCT
-    d.Code_Insee AS code_insee,
-    d.Commune AS commune
+    d.code_insee AS code_insee,
+    d.commune AS commune
 FROM drihl_communes_94 AS d
 LEFT JOIN rpls_codes_94 AS r
-    ON r.code_insee = d.Code_Insee
+    ON r.code_insee = d.code_insee
 WHERE r.code_insee IS NULL
-  AND d.Code_Insee IS NOT NULL
+  AND d.code_insee IS NOT NULL
 ORDER BY code_insee;
 
--- Attendu : Ablon-sur-Seine, Mandres-les-Roses, Noiseau, Périgny, Santeny.
+-- Resultat : Ablon-sur-Seine, Mandres-les-Roses, Noiseau, Périgny, Santeny.
 -- Pour ces communes, le parc reste non renseigné dans cet extrait.
