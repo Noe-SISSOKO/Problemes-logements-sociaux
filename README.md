@@ -75,7 +75,7 @@ Les cases cochées correspondent aux travaux réalisés.
 - [x] Tester le bilan d’Alfortville (`200`) et le cas d’un code sans bilan (`404`).
 - [x] Recalculer les demandes pour 100 logements sociaux dans Jupyter et vérifier le classement sur les 42 communes comparables.
 - [x] Valider le tableau Jupyter des 47 communes avec les trois indicateurs du mini-cadrage.
-- [ ] Recette 16 — Calculer les demandes pour 100 logements sociaux dans l’API et vérifier le résultat dans Swagger.
+- [X ] Recette 16 — Calculer les demandes pour 100 logements sociaux dans l’API et vérifier le résultat dans Swagger.
 
 ### Tableau de bord Power BI
 
