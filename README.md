@@ -75,15 +75,15 @@ Les cases cochées correspondent aux travaux réalisés.
 - [x] Tester le bilan d’Alfortville (`200`) et le cas d’un code sans bilan (`404`).
 - [x] Recalculer les demandes pour 100 logements sociaux dans Jupyter et vérifier le classement sur les 42 communes comparables.
 - [x] Valider le tableau Jupyter des 47 communes avec les trois indicateurs du mini-cadrage.
-- [X ] Recette 16 — Calculer les demandes pour 100 logements sociaux dans l’API et vérifier le résultat dans Swagger.
+- [X] Recette 16 — Calculer les demandes pour 100 logements sociaux dans l’API et vérifier le résultat dans Swagger.
 
 ### Tableau de bord Power BI
 
-- [ ] Alimenter le rapport avec les données de l’API du projet et tester son actualisation.
-- [ ] Présenter les trois indicateurs du mini-cadrage dans des tableaux et graphiques avec un filtre par commune.
-- [ ] Afficher les demandes pour 1 000 habitants à partir du fichier préparé en S4.
-- [ ] Vérifier les chiffres d’Alfortville et de Vincennes ainsi que l’affichage des données manquantes.
-- [ ] Mettre à jour le dépôt GitHub et publier le rapport Power BI et les captures dans `dashboard/`.
+- [X] Alimenter le rapport avec les données de l’API du projet et tester son actualisation.
+- [X] Présenter les trois indicateurs du mini-cadrage dans des tableaux et graphiques avec un filtre par commune.
+- [X] Afficher les demandes pour 1 000 habitants à partir du fichier préparé en S4.
+- [X] Vérifier les chiffres d’Alfortville et de Vincennes ainsi que l’affichage des données manquantes.
+- [X] Mettre à jour le dépôt GitHub et publier le rapport Power BI et les captures dans `dashboard/`.
 
 ---
 
