@@ -85,13 +85,13 @@ Les cases cochées correspondent aux travaux réalisés.
 
 Les captures permettent de voir les cinq pages du rapport directement sur GitHub.
 
-1. [Bilans par commune en 2025](dashboard/captures/01_bilans_par_commune.png) — Tableau des bilans et filtre par commune.
-2. [Top 10 de la pression de la demande](dashboard/captures/02_top10_pression.png) — Graphique en barres des demandes pour 100 logements sociaux, avec la moyenne des dix communes affichées.
-3. [Taille du parc et pression de la demande](dashboard/captures/03_parc_et_pression.png) — Nuage de points qui compare la taille du parc social et les demandes pour 100 logements sociaux.
-4. [Attributions et pression de la demande](dashboard/captures/04_attributions_et_pression.png) — Nuage de points qui compare les attributions et les demandes pour 100 logements sociaux.
-5. [Demandes pour 1 000 habitants](dashboard/captures/05_demandes_pour_1000_habitants.png) — Tableau des demandes actives en 2025 rapportées à la population municipale de référence 2023.
+1. [Bilans par commune en 2025](dashboard/01_bilans_par_commune.png) — Tableau des bilans et filtre par commune.
+2. [Top 10 de la pression de la demande](dashboard/02_top10_pression.png) — Graphique en barres des demandes pour 100 logements sociaux, avec la moyenne des dix communes affichées.
+3. [Taille du parc et pression de la demande](dashboard/03_parc_et_pression.png) — Nuage de points qui compare la taille du parc social et les demandes pour 100 logements sociaux.
+4. [Attributions et pression de la demande](dashboard/04_attributions_et_pression.png) — Nuage de points qui compare les attributions et les demandes pour 100 logements sociaux.
+5. [Demandes pour 1 000 habitants](dashboard/05_demandes_pour_1000_habitants.png) — Tableau des demandes actives en 2025 rapportées à la population municipale de référence 2023.
 
-![Top 10 des communes selon les demandes pour 100 logements sociaux en 2025](dashboard/captures/02_top10_pression.png)
+![Top 10 des communes selon les demandes pour 100 logements sociaux en 2025](dashboard/02_top10_pression.png)
 
 ---
 
