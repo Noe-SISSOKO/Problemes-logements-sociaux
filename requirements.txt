@@ -1,0 +1,14 @@
+# API FastAPI et connexion à MySQL
+fastapi
+uvicorn
+SQLAlchemy>=2.0
+PyMySQL[rsa]
+
+# Préparation des données et graphiques
+pandas>=2.0
+openpyxl>=3.1.5
+matplotlib
+
+# Exécution des notebooks Jupyter
+notebook
+ipykernel
