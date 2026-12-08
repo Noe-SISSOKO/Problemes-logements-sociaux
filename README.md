@@ -13,13 +13,9 @@ J’analyse les demandes, les attributions et le parc social de 2025 pour aider 
 ## 2. Les données
 
 | Source | Type | Ce qu’elle apporte |
-
 | --- | --- | --- |
-
 | DRIHL Île-de-France — Demandes et attributions de logements sociaux 2025 | Classeur Excel public | Demandes actives au 31 décembre 2025 selon la commune de premier choix et attributions de 2025 selon la commune du logement attribué. |
-
 | SDES — Répertoire du parc locatif social (RPLS) | CSV communal diffusé par l’Insee | Nombre de logements sociaux au 1ᵉʳ janvier 2025 par commune. L’extrait utilisé couvre 42 des 47 communes de la DRIHL. |
-
 | API Géo — Communes du Val-de-Marne | JSON récupéré par script | Codes INSEE, noms et populations municipales de référence 2023. La réponse brute utilisée a été collectée le 2 décembre 2026. |
 
 Je rapproche les fichiers par code INSEE. La population sert à calculer un indicateur complémentaire, les **demandes actives en premier choix pour 1 000 habitants**. [Documentation de l’API Géo](https://geo.api.gouv.fr/decoupage-administratif/communes)
@@ -32,7 +28,7 @@ Je rapproche les fichiers par code INSEE. La population sert à calculer un indi
 - `scripts/` contient les scripts Python de collecte et de chargement dans MySQL. [README des scripts](scripts/README.md)
 - `sql/` contient les fichiers de contrôle, de création des tables et de gestion des droits de lecture de l’API.
 - `api/` contient l’API du projet.
-- `dashboard/` est prévu pour le rapport Power BI et ses captures d’écran.
+- `dashboard/` contient le rapport Power BI et les captures de ses cinq pages. [Présentation du rapport](dashboard/README.md)
 - `docs/` contient la fiche projet et les documents associés.
 
 ## 4. L’avancement
@@ -75,15 +71,27 @@ Les cases cochées correspondent aux travaux réalisés.
 - [x] Tester le bilan d’Alfortville (`200`) et le cas d’un code sans bilan (`404`).
 - [x] Recalculer les demandes pour 100 logements sociaux dans Jupyter et vérifier le classement sur les 42 communes comparables.
 - [x] Valider le tableau Jupyter des 47 communes avec les trois indicateurs du mini-cadrage.
-- [X] Recette 16 — Calculer les demandes pour 100 logements sociaux dans l’API et vérifier le résultat dans Swagger.
+- [x] Recette 16 — Calculer les demandes pour 100 logements sociaux dans l’API et vérifier le résultat dans Swagger.
 
 ### Tableau de bord Power BI
 
-- [X] Alimenter le rapport avec les données de l’API du projet et tester son actualisation.
-- [X] Présenter les trois indicateurs du mini-cadrage dans des tableaux et graphiques avec un filtre par commune.
-- [X] Afficher les demandes pour 1 000 habitants à partir du fichier préparé en S4.
-- [X] Vérifier les chiffres d’Alfortville et de Vincennes ainsi que l’affichage des données manquantes.
-- [X] Mettre à jour le dépôt GitHub et publier le rapport Power BI et les captures dans `dashboard/`.
+- [x] Alimenter le rapport avec les données de l’API du projet et tester son actualisation.
+- [x] Présenter les trois indicateurs du mini-cadrage dans des tableaux et graphiques avec un filtre par commune.
+- [x] Afficher les demandes pour 1 000 habitants à partir du fichier préparé en S4.
+- [x] Vérifier les chiffres d’Alfortville et de Vincennes ainsi que l’affichage des données manquantes.
+- [x] Mettre à jour le dépôt GitHub et publier le rapport Power BI et les captures dans `dashboard/`.
+
+## 5. Les captures du rapport Power BI
+
+Les captures permettent de voir les cinq pages du rapport directement sur GitHub.
+
+1. [Bilans par commune en 2025](dashboard/captures/01_bilans_par_commune.png) — Tableau des bilans et filtre par commune.
+2. [Top 10 de la pression de la demande](dashboard/captures/02_top10_pression.png) — Graphique en barres des demandes pour 100 logements sociaux, avec la moyenne des dix communes affichées.
+3. [Taille du parc et pression de la demande](dashboard/captures/03_parc_et_pression.png) — Nuage de points qui compare la taille du parc social et les demandes pour 100 logements sociaux.
+4. [Attributions et pression de la demande](dashboard/captures/04_attributions_et_pression.png) — Nuage de points qui compare les attributions et les demandes pour 100 logements sociaux.
+5. [Demandes pour 1 000 habitants](dashboard/captures/05_demandes_pour_1000_habitants.png) — Tableau des demandes actives en 2025 rapportées à la population municipale de référence 2023.
+
+![Top 10 des communes selon les demandes pour 100 logements sociaux en 2025](dashboard/captures/02_top10_pression.png)
 
 ---
 
